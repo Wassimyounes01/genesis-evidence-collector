@@ -2,7 +2,7 @@
 
 # Evidence Collector
 
-Turn scattered receipts into a reviewable completion record.
+Check whether a file, its test results and its reviewer’s decision **all describe the same version**. A missing review or a changed file leaves a visible gap before handoff.
 
 **Node.js 20+ · Built-in modules only · MIT · No daemon or model account required**
 
@@ -10,17 +10,17 @@ Turn scattered receipts into a reviewable completion record.
 
 ## Why use it
 
-Tests, artifacts and review live in different files. Assemble their exact identities without turning a success flag into proof.
+### Do the file, test and review belong together?
 
-Use it for: **Task completion, CI evidence aggregation and audit preparation.**
+In the example, `code.cjs` exports `42`. A record says two checks passed, and a reviewer approved that file. Edit the code after those checks and the previous records no longer establish that today’s file is ready.
 
-| A common starting point | This system adds | Why that helps |
-| --- | --- | --- |
-| Implicit assumptions and scattered state | An explicit, bounded input contract | You can inspect what was actually considered |
-| A success flag | A structured result with gaps and failure cases | Missing evidence remains visible |
-| A one-time example | Runnable positive and negative fixtures | You can test the behavior before adopting it |
+- **Hand off a finished task** — Collect the reviewed files and matching proof for each requirement. A teammate can see which parts still lack an acceptance check.
+- **Investigate a green build** — Check how many tests actually ran. An exit code of zero with no tests counted cannot satisfy a required check.
 
-This is a small library you integrate into your application. It is useful when this particular control is missing; it does not replace your existing agent, CI or business policy. These are design differences, not benchmark claims of superiority.
+> [!TIP]
+> Run `node examples/demo.cjs` to exercise the [sample records](test/index.test.cjs). Compare the complete case with the missing-review and changed-file cases.
+
+Your test runner and reviewer produce the evidence. The collector checks consistency, so the people and systems issuing the records still matter.
 
 ## Quickstart
 
